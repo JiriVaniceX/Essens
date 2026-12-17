@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Santal Silk">
+  <rect width="400" height="400" fill="#f6f0e7"/>
+  
+  <defs>
+    <linearGradient id="liq-santal-silk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2cba6"/>
+      <stop offset="1" stop-color="#9c7349"/>
+    </linearGradient>
+    <linearGradient id="shine-santal-silk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-santal-silk"><rect x="115" y="140" width="170" height="220" rx="60"/></clipPath>
+  </defs>
+  <ellipse cx="200" cy="372" rx="130" ry="12" fill="#000" opacity="0.08"/>
+  <rect x="182" y="132" width="36" height="24" fill="#d8d8d8"/>
+  <g clip-path="url(#clip-santal-silk)">
+    <rect x="60" y="130" width="280" height="240" fill="#ffffff" opacity="0.6"/>
+    <rect x="60" y="185" width="280" height="190" fill="url(#liq-santal-silk)"/>
+    <rect x="60" y="130" width="280" height="240" fill="url(#shine-santal-silk)"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3"><rect x="115" y="140" width="170" height="220" rx="60"/></g>
+  <rect x="170" y="84" width="60" height="58" rx="28" fill="#c9a96e"/>
+  <rect x="130" y="262" width="140" height="44" rx="2" fill="#ffffff" opacity="0.92"/>
+  <text x="200" y="281" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#1a1a1a">ESSENS</text>
+  <text x="200" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" letter-spacing="1" fill="#555">SANTAL SILK</text>
+</svg>

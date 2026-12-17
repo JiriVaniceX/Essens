@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Jasmine Noir">
+  <rect width="400" height="400" fill="#fbf1f3"/>
+  
+  <defs>
+    <linearGradient id="liq-jasmine-noir" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7c6d0"/>
+      <stop offset="1" stop-color="#d9788f"/>
+    </linearGradient>
+    <linearGradient id="shine-jasmine-noir" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-jasmine-noir"><path d="M150 150 C 95 160 80 210 80 260 C 80 330 110 360 200 360 C 290 360 320 330 320 260 C 320 210 305 160 250 150 Z"/></clipPath>
+  </defs>
+  <ellipse cx="200" cy="372" rx="130" ry="12" fill="#000" opacity="0.08"/>
+  <rect x="182" y="132" width="36" height="24" fill="#d8d8d8"/>
+  <g clip-path="url(#clip-jasmine-noir)">
+    <rect x="60" y="130" width="280" height="240" fill="#ffffff" opacity="0.6"/>
+    <rect x="60" y="185" width="280" height="190" fill="url(#liq-jasmine-noir)"/>
+    <rect x="60" y="130" width="280" height="240" fill="url(#shine-jasmine-noir)"/>
+  </g>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3"><path d="M150 150 C 95 160 80 210 80 260 C 80 330 110 360 200 360 C 290 360 320 330 320 260 C 320 210 305 160 250 150 Z"/></g>
+  <ellipse cx="200" cy="118" rx="42" ry="30" fill="#2b2b2b"/>
+  <rect x="130" y="262" width="140" height="44" rx="2" fill="#ffffff" opacity="0.92"/>
+  <text x="200" y="281" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#1a1a1a">ESSENS</text>
+  <text x="200" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" letter-spacing="1" fill="#555">JASMINE NOIR</text>
+</svg>

@@ -19,7 +19,16 @@ npm run images    # znovu vygeneruje ilustrační obrázky produktů
 1. **Úvodní obrazovka** s představením poradce a tlačítkem „Začít výběr“.
 2. **4 kroky výběru:** pro koho, typ vůně (1–2 možnosti), příležitost a intenzita.
 3. **Výsledky:** 1–3 doporučené parfémy (fotografie, název, vonné tóny, popis, cena, procento shody
-   a důvody doporučení). Odpovědi lze upravit nebo začít znovu.
+   a důvody doporučení). Po rozbalení „Více o vůni“ se zobrazí vonná pyramida, intenzita, výdrž a roční období.
+   Tlačítko **„Mám zájem“** otevře e-shop ESSENS v novém okně. Odpovědi lze upravit nebo začít znovu.
+
+### Responzivita
+
+| Zařízení | Rozložení |
+|---|---|
+| Mobil (< 600 px) | Volby v jednom sloupci, navigace Zpět/Další přichycená u spodního okraje, náhledy flakonů nad textem |
+| Tablet (600–900 px) | Volby ve dvou sloupcích, karty výsledků vodorovně (fotka vlevo, informace vpravo) |
+| Desktop (> 900 px) | Úvod ve dvou sloupcích, výsledky vedle sebe |
 
 ### Logika doporučení (`src/lib/recommend.ts`)
 
@@ -81,11 +90,14 @@ Novou otázku stačí přidat do `questions.ts` a doplnit odpovídající bodov�
 ## Validace
 
 - **Vstup uživatele:** bez odpovědi nejde pokračovat. U typu vůně lze vybrat nejvýše 2 možnosti a neznámé hodnoty se odmítnou.
-- **Data:** `validateProducts` ověří každý záznam v JSONu (typy, povolené hodnoty, cena, duplicitní `id`).
+- **Data:** `validateProducts` ověří každý záznam v JSONu (typy, povolené hodnoty, cena, vonná pyramida,
+  duplicitní `id` a odkaz, který musí být `http(s)`, takže v datech neprojde např. `javascript:` URL).
   Neplatný záznam se přeskočí s varováním v konzoli a aplikace kvůli němu nespadne.
 
 ## Poznámky
 
-- Produkty, ceny a obrázky jsou **ilustrační**. Obrázky jsou vygenerované SVG (`scripts/generate-images.mjs`).
-  Skutečné fotografie stačí uložit do `public/images` a upravit pole `image` v `products.json`.
-- Projekt nemá backend a nákup neprobíhá. Tlačítko „Mám zájem“ jen zobrazí informační hlášku.
+- Produkty, ceny a obrázky jsou **ilustrační**. Obrázky jsou vygenerované SVG (`scripts/generate-images.mjs`)
+  a každý parfém má vlastní tvar flakonu, uzávěr a barvu. Skutečné fotografie stačí uložit do `public/images`
+  a upravit pole `image` v `products.json`.
+- Projekt nemá backend a nákup neprobíhá. Pole `url` u produktů zatím vede na kategorii parfémů na essens.cz.
+  S reálným katalogem stačí vyplnit odkazy na konkrétní produkty.

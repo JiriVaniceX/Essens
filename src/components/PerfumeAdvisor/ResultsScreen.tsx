@@ -53,12 +53,9 @@ export function ResultsScreen({ recommendations, summary, onRestart, onEdit, onP
             mx: 'auto',
             display: 'grid',
             gap: { xs: 2, md: 3 },
-            gridTemplateColumns: {
-              xs: '1fr',
-              sm: count === 1 ? '1fr' : 'repeat(2, minmax(0, 1fr))',
-              md: `repeat(${count}, minmax(0, 1fr))`,
-            },
-            maxWidth: count === 1 ? 400 : count === 2 ? 820 : 'none',
+            // mobil a tablet: jeden sloupec (na tabletu jsou karty vodorovné), desktop: vedle sebe
+            gridTemplateColumns: { xs: '1fr', md: `repeat(${count}, minmax(0, 1fr))` },
+            maxWidth: { sm: 760, md: count === 1 ? 400 : count === 2 ? 820 : 'none' },
           }}
         >
           {recommendations.map((r, i) => (
@@ -79,7 +76,7 @@ export function ResultsScreen({ recommendations, summary, onRestart, onEdit, onP
         sx={{
           mt: { xs: 4, md: 5 },
           display: 'flex',
-          flexDirection: { xs: 'column', sm: 'row' },
+          flexDirection: { xs: 'column-reverse', sm: 'row' },
           justifyContent: 'center',
           gap: 1.5,
         }}

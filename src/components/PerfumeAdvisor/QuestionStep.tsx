@@ -97,18 +97,41 @@ export function QuestionStep({ question, selected, onChange, onNext, onBack, isL
       </Box>
 
       <Box
-        sx={{
+        sx={(theme) => ({
           mt: 2,
           display: 'flex',
-          flexDirection: { xs: 'column-reverse', sm: 'row' },
           justifyContent: 'space-between',
           gap: 1.5,
-        }}
+          // na mobilu je navigace přichycená u spodního okraje, aby byla vždy po ruce
+          [theme.breakpoints.down('sm')]: {
+            position: 'sticky',
+            bottom: 0,
+            zIndex: 1,
+            mt: 1,
+            mx: -2,
+            px: 2,
+            py: 1.5,
+            bgcolor: 'background.default',
+            borderTop: `1px solid ${theme.palette.divider}`,
+          },
+        })}
       >
-        <Button variant="outlined" color="primary" startIcon={<ArrowBackIcon />} onClick={onBack}>
+        <Button
+          variant="outlined"
+          color="primary"
+          startIcon={<ArrowBackIcon />}
+          onClick={onBack}
+          sx={{ px: { xs: 2, sm: 3.5 } }}
+        >
           Zpět
         </Button>
-        <Button type="submit" variant="contained" color="primary" endIcon={<ArrowForwardIcon />}>
+        <Button
+          type="submit"
+          variant="contained"
+          color="primary"
+          endIcon={<ArrowForwardIcon />}
+          sx={{ flex: { xs: 1, sm: '0 0 auto' } }}
+        >
           {isLast ? 'Zobrazit doporučení' : 'Další'}
         </Button>
       </Box>

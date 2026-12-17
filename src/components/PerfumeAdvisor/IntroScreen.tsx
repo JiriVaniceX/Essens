@@ -91,11 +91,14 @@ export function IntroScreen({
         <Box
           aria-hidden="true"
           sx={{
-            display: { xs: "none", sm: "grid" },
+            // na mobilu menší koláž nad textem, od desktopu vpravo vedle textu
+            order: { xs: -1, md: 0 },
+            display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",
-            gap: 2,
+            gap: { xs: 1.5, sm: 2 },
             alignItems: "end",
-            maxWidth: 480,
+            maxWidth: { xs: 300, sm: 420, md: 480 },
+            pt: { xs: 2, md: 0 },
             mx: "auto",
             width: "100%",
           }}
@@ -111,7 +114,8 @@ export function IntroScreen({
                 aspectRatio: "1 / 1.3",
                 objectFit: "cover",
                 borderRadius: 1,
-                transform: i === 1 ? "translateY(-24px)" : "none",
+                transform:
+                  i === 1 ? { xs: "translateY(-12px)", md: "translateY(-24px)" } : "none",
                 boxShadow: "0 12px 30px rgba(60, 40, 10, 0.08)",
               }}
             />

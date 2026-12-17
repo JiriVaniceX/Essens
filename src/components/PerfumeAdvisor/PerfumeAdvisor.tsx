@@ -20,6 +20,19 @@ export interface PerfumeAdvisorProps {
 }
 
 /**
+ * Vybere náhledy pro úvod tak, aby byly co nejrozmanitější:
+ * přednostně produkty s jiným určením (dámské/pánské/unisex) a jiným typem vůně.
+ */
+function pickDiverseImages(products: Product[], count: number): string[] {
+  const picked: Product[] = [];
+  const isDifferent = (p: Product) =>
+    picked.every((q) => q.gender !== p.gender && q.families[0] !== p.families[0]);
+  for (const p of products) if (picked.length < count && isDifferent(p)) picked.push(p);
+  for (const p of products) if (picked.length < count && !picked.includes(p)) picked.push(p);
+  return picked.map((p) => p.image);
+}
+
+/**
  * Interaktivní poradce výběru parfému.
  * Komponenta je nezávislá na datech – produkty i otázky dostává přes props.
  */
@@ -54,7 +67,7 @@ export function PerfumeAdvisor({ products, questions, maxResults = 3, onProductS
     [questions, state.answers],
   );
 
-  const previewImages = useMemo(() => products.slice(0, 3).map((p) => p.image), [products]);
+  const previewImages = useMemo(() => pickDiverseImages(products, 3), [products]);
   const question = questions[state.stepIndex];
   const screenKey = state.stage === 'questions' ? `q-${state.stepIndex}` : state.stage;
 

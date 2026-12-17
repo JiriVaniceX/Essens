@@ -2,6 +2,14 @@ export type Gender = 'female' | 'male' | 'unisex';
 export type ScentFamily = 'floral' | 'fruity' | 'oriental' | 'woody' | 'fresh';
 export type Occasion = 'everyday' | 'work' | 'evening' | 'sport';
 export type Intensity = 'light' | 'medium' | 'strong';
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+
+/** Vonná pyramida – hlavové, srdcové a základové tóny. */
+export interface FragrancePyramid {
+  top: string[];
+  heart: string[];
+  base: string[];
+}
 
 export interface Product {
   id: string;
@@ -11,10 +19,15 @@ export interface Product {
   occasions: Occasion[];
   intensity: Intensity;
   description: string;
-  notes: string[];
+  pyramid: FragrancePyramid;
+  /** Orientační výdrž na pokožce, např. „6–8 hodin“. */
+  longevity: string;
+  seasons: Season[];
   price: number;
   volumeMl: number;
   image: string;
+  /** Odkaz na produkt v e-shopu (nepovinný). */
+  url?: string;
 }
 
 /** Klíč otázky = vlastnost, podle které se produkty hodnotí. */

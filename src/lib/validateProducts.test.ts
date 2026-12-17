@@ -15,6 +15,18 @@ describe('validateProducts', () => {
     warn.mockRestore();
   });
 
+  it('odmítne produkt s nebezpečným nebo neplatným odkazem', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const valid = rawProducts[0];
+    const result = validateProducts([
+      { ...valid, id: 'a', url: 'javascript:alert(1)' },
+      { ...valid, id: 'b', url: 'neni odkaz' },
+      { ...valid, id: 'c', url: undefined },
+    ]);
+    expect(result.map((p) => p.id)).toEqual(['c']);
+    warn.mockRestore();
+  });
+
   it('nespadne, když data nejsou pole', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(validateProducts({})).toEqual([]);

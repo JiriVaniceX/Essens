@@ -49,7 +49,7 @@ describe('PerfumeAdvisor', () => {
   });
 
   it('projde celým průvodcem a zobrazí 1–3 doporučení s fotkou, názvem, popisem a cenou', async () => {
-    const { user, onProductSelect } = setup();
+    const { user } = setup();
     await user.click(screen.getByRole('button', { name: /Začít výběr/ }));
 
     await user.click(screen.getByRole('radio', { name: /Pro muže/ }));
@@ -74,8 +74,17 @@ describe('PerfumeAdvisor', () => {
     expect(within(first).getByText(/Suchý cedr/)).toBeInTheDocument();
     expect(within(first).getByText(/699\s*Kč/)).toBeInTheDocument();
 
-    await user.click(within(first).getByRole('button', { name: /Mám zájem: Cedar Code/ }));
-    expect(onProductSelect).toHaveBeenCalledWith(expect.objectContaining({ id: 'cedar-code' }));
+    const link = within(first).getByRole('link', { name: /Mám zájem: Cedar Code/ });
+    expect(link).toHaveAttribute('href', expect.stringContaining('essens.cz'));
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
+
+    const toggle = within(first).getByRole('button', { name: /Více o vůni/ });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(within(first).getByText('Základové tóny')).toBeVisible();
+    expect(within(first).getByText('vetiver, ambroxan')).toBeInTheDocument();
 
   });
 

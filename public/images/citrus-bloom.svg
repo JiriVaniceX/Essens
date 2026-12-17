@@ -1,27 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Citrus Bloom">
-  <rect width="400" height="400" fill="#eef7f8"/>
-  
   <defs>
     <linearGradient id="liq-citrus-bloom" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#cdeef0"/>
-      <stop offset="1" stop-color="#5fb3c2"/>
+      <stop offset="0" stop-color="#fff3a6"/>
+      <stop offset="1" stop-color="#f2bb1f"/>
     </linearGradient>
     <linearGradient id="shine-citrus-bloom" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
       <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.12"/>
     </linearGradient>
-    <clipPath id="clip-citrus-bloom"><path d="M150 150 C 95 160 80 210 80 260 C 80 330 110 360 200 360 C 290 360 320 330 320 260 C 320 210 305 160 250 150 Z"/></clipPath>
+    <radialGradient id="bg-citrus-bloom" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-citrus-bloom"><path d="M175 150 L225 150 L300 295 Q 318 360 255 360 L145 360 Q 82 360 100 295 Z"/></clipPath>
   </defs>
-  <ellipse cx="200" cy="372" rx="130" ry="12" fill="#000" opacity="0.08"/>
-  <rect x="182" y="132" width="36" height="24" fill="#d8d8d8"/>
+  <rect width="400" height="400" fill="#fffbe6"/>
+  <rect width="400" height="400" fill="url(#bg-citrus-bloom)"/>
+  <ellipse cx="200" cy="370" rx="130" ry="12" fill="#000" opacity="0.08"/>
+  <rect x="184" y="128" width="32" height="34" fill="#dcdcdc"/>
   <g clip-path="url(#clip-citrus-bloom)">
-    <rect x="60" y="130" width="280" height="240" fill="#ffffff" opacity="0.6"/>
-    <rect x="60" y="185" width="280" height="190" fill="url(#liq-citrus-bloom)"/>
-    <rect x="60" y="130" width="280" height="240" fill="url(#shine-citrus-bloom)"/>
+    <rect x="60" y="120" width="280" height="260" fill="#ffffff" opacity="0.6"/>
+    <rect x="60" y="190" width="280" height="190" fill="url(#liq-citrus-bloom)"/>
+    <rect x="60" y="120" width="280" height="260" fill="url(#shine-citrus-bloom)"/>
   </g>
-  <g fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3"><path d="M150 150 C 95 160 80 210 80 260 C 80 330 110 360 200 360 C 290 360 320 330 320 260 C 320 210 305 160 250 150 Z"/></g>
-  <ellipse cx="200" cy="118" rx="42" ry="30" fill="#2b2b2b"/>
-  <rect x="130" y="262" width="140" height="44" rx="2" fill="#ffffff" opacity="0.92"/>
-  <text x="200" y="281" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#1a1a1a">ESSENS</text>
-  <text x="200" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" letter-spacing="1" fill="#555">CITRUS BLOOM</text>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3"><path d="M175 150 L225 150 L300 295 Q 318 360 255 360 L145 360 Q 82 360 100 295 Z"/></g>
+  <circle cx="200" cy="108" r="30" fill="#f4f1ec"/><circle cx="190" cy="98" r="8" fill="#fff" opacity="0.35"/>
+  <rect x="135" y="285" width="130" height="44" rx="2" fill="#ffffff" opacity="0.93"/>
+  <text x="200" y="304" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#1a1a1a">ESSENS</text>
+  <text x="200" y="320" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" letter-spacing="1" fill="#555">CITRUS BLOOM</text>
 </svg>

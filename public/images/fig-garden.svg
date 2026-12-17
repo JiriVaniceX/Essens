@@ -1,27 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Fig Garden">
-  <rect width="400" height="400" fill="#fdf3ea"/>
-  
   <defs>
     <linearGradient id="liq-fig-garden" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffd3a8"/>
-      <stop offset="1" stop-color="#f08a5d"/>
+      <stop offset="0" stop-color="#dccbe6"/>
+      <stop offset="1" stop-color="#6b4a7a"/>
     </linearGradient>
     <linearGradient id="shine-fig-garden" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#fff" stop-opacity="0.55"/>
       <stop offset="0.35" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.12"/>
     </linearGradient>
-    <clipPath id="clip-fig-garden"><rect x="115" y="140" width="170" height="220" rx="60"/></clipPath>
+    <radialGradient id="bg-fig-garden" cx="0.5" cy="0.45" r="0.7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clip-fig-garden"><polygon points="200,148 300,195 300,315 200,362 100,315 100,195"/></clipPath>
   </defs>
-  <ellipse cx="200" cy="372" rx="130" ry="12" fill="#000" opacity="0.08"/>
-  <rect x="182" y="132" width="36" height="24" fill="#d8d8d8"/>
+  <rect width="400" height="400" fill="#eff3e6"/>
+  <rect width="400" height="400" fill="url(#bg-fig-garden)"/>
+  <ellipse cx="200" cy="370" rx="130" ry="12" fill="#000" opacity="0.08"/>
+  <rect x="184" y="128" width="32" height="34" fill="#dcdcdc"/>
   <g clip-path="url(#clip-fig-garden)">
-    <rect x="60" y="130" width="280" height="240" fill="#ffffff" opacity="0.6"/>
-    <rect x="60" y="185" width="280" height="190" fill="url(#liq-fig-garden)"/>
-    <rect x="60" y="130" width="280" height="240" fill="url(#shine-fig-garden)"/>
+    <rect x="60" y="120" width="280" height="260" fill="#ffffff" opacity="0.6"/>
+    <rect x="60" y="190" width="280" height="190" fill="url(#liq-fig-garden)"/>
+    <rect x="60" y="120" width="280" height="260" fill="url(#shine-fig-garden)"/>
   </g>
-  <g fill="none" stroke="#ffffff" stroke-opacity="0.8" stroke-width="3"><rect x="115" y="140" width="170" height="220" rx="60"/></g>
-  <rect x="170" y="84" width="60" height="58" rx="28" fill="#c9a96e"/>
-  <rect x="130" y="262" width="140" height="44" rx="2" fill="#ffffff" opacity="0.92"/>
-  <text x="200" y="281" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#1a1a1a">ESSENS</text>
-  <text x="200" y="297" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" letter-spacing="1" fill="#555">FIG GARDEN</text>
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.85" stroke-width="3"><polygon points="200,148 300,195 300,315 200,362 100,315 100,195"/></g>
+  <circle cx="200" cy="108" r="30" fill="#5c6e3c"/><circle cx="190" cy="98" r="8" fill="#fff" opacity="0.35"/>
+  <rect x="130" y="255" width="140" height="44" rx="2" fill="#ffffff" opacity="0.93"/>
+  <text x="200" y="274" text-anchor="middle" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#1a1a1a">ESSENS</text>
+  <text x="200" y="290" text-anchor="middle" font-family="Arial, sans-serif" font-size="9" letter-spacing="1" fill="#555">FIG GARDEN</text>
 </svg>
